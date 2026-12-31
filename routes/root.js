@@ -1,5 +1,15 @@
-export default async function (fastify, opts) {
-  fastify.get('/', async function (request, reply) {
-    return { root: true }
-  })
+export default async function (app, opt) {
+  app.get("/users", (req, res) => {
+    res.send("GET users");
+  });
+  app.post("/users", (req, res) => {
+    res.send("POST users");
+  });
+  app.get("/hello", (req, res) => {
+    const { name } = req.query;
+    if (!name) {
+      res.send("Hello, world!");
+    }
+    res.send(`Hello, ${name}!`);
+  });
 }
