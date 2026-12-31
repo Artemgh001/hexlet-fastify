@@ -1,5 +1,5 @@
 export default async function (app, opt) {
-  app.get("/users", (req, res) => {
+  app.get("/users/:usersId", (req, res) => {
     res.send("GET users");
   });
   app.post("/users", (req, res) => {
